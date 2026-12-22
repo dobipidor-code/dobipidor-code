@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#351329">
+<title>Я тебе люблю ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:18px;
+ min-height:100vh;
+ color:#fff0f7;
+ font-family:Arial,sans-serif;
+ font-size:20px;
+ line-height:1.9;
+ overflow-wrap:anywhere;
+ background:
+ radial-gradient(ellipse at 20% 10%,#a43c70 0%,transparent 45%),
+ radial-gradient(ellipse at 80% 90%,#76264f 0%,transparent 50%),
+ linear-gradient(145deg,#210d24,#541b3d,#240e29);
+ background-attachment:fixed;
+}
+
+#love{
+ white-space:pre-wrap;
+ position:relative;
+ z-index:2;
+ text-shadow:0 0 8px #ff8fbd;
+}
+
+.heart{
+ position:fixed;
+ bottom:-50px;
+ z-index:1;
+ pointer-events:none;
+ animation:float linear infinite;
+ opacity:.65;
+}
+
+@keyframes float{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:.7}
+ 100%{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+<div id="love"></div>
+
+<script>
+const love=document.getElementById("love");
+
+function addLove(){
+ let text="";
+ for(let i=0;i<300;i++){
+  text+="Я ТЕБЕ ЛЮБЛЮ ❤️ ";
+ }
+ text+="\n\n";
+ love.append(document.createTextNode(text));
+}
+
+for(let i=0;i<10;i++)addLove();
+
+let loading=false;
+
+window.addEventListener("scroll",()=>{
+ if(!loading &&
+ window.innerHeight+window.scrollY>=
+ document.documentElement.scrollHeight-1000){
+  loading=true;
+  addLove();
+  loading=false;
+ }
+});
+
+function addHeart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.textContent=["❤️","💕","💗","💖","💘"][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+"%";
+ h.style.fontSize=(15+Math.random()*25)+"px";
+ h.style.animationDuration=(7+Math.random()*7)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),15000);
+}
+
+setInterval(addHeart,500);
+</script>
+</body>
+</html>
